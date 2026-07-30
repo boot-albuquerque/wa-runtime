@@ -1,0 +1,38 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        // DOM entra porque os callbacks de `evaluate` rodam no contexto da
+        // página. O preço é que código Node também enxerga tipos de DOM — o
+        // isolamento real vem da camada `page/`, não do compilador.
+        "lib": ["ES2022", "DOM"],
+
+        // whatsapp-web.js é CommonJS; emitir CJS evita atrito de interop.
+        "module": "CommonJS",
+        "moduleResolution": "Node",
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+
+        "rootDir": "src",
+        "outDir": "dist",
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "noPropertyAccessFromIndexSignature": false,
+
+        // Transitório: a camada `runtime/` ainda é JS e precisa ser emitida
+        // para dist enquanto o port não termina. `checkJs` fica desligado de
+        // propósito — ligar agora produziria centenas de erros num código que
+        // vai ser reescrito de qualquer forma.
+        "allowJs": true,
+        "checkJs": false,
+
+        "skipLibCheck": true
+    },
+    "include": ["src/**/*.ts", "src/**/*.js"],
+    "exclude": ["node_modules", "dist"]
+}

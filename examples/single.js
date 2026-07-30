@@ -10,7 +10,7 @@
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal'); // opcional: npm i qrcode-terminal
 
-const { WARuntime, formatBytes } = require('../src');
+const { WARuntime, formatBytes } = require('../src/runtime');
 
 const runtime = new WARuntime({
     ClientClass: Client,

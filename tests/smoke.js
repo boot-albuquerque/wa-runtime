@@ -4,7 +4,7 @@
 const assert = require('assert');
 const EventEmitter = require('events');
 
-const RT = require('../src');
+const RT = require('../src/runtime');
 
 let pass = 0;
 const check = (name, fn) => {

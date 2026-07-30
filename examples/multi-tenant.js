@@ -10,7 +10,7 @@
 
 const { Client, LocalAuth } = require('whatsapp-web.js');
 
-const { WARuntime } = require('../src');
+const { WARuntime } = require('../src/runtime');
 
 const TENANTS = [
     { tenant: 'acme', numbers: ['5511999990001', '5511999990002'] },

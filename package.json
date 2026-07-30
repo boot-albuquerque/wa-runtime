@@ -1,22 +1,28 @@
 {
     "name": "wa-runtime",
-    "version": "0.1.0",
-    "description": "Camada de runtime multi-tenant para whatsapp-web.js: pool de sessões, hibernação de ociosos e otimizações de memória do Chromium — sem fork da biblioteca.",
-    "main": "./src/index.js",
+    "version": "0.2.0",
+    "description": "Cliente WhatsApp Web em TypeScript: bindings isolados e validados, runtime multi-tenant, pool de sessões e otimizações de memória do Chromium.",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "files": [
-        "src",
+        "dist",
         "README.md",
         "LICENSE"
     ],
     "scripts": {
-        "test": "node tests/smoke.js",
+        "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run build && node tests/smoke.js && node tests/bindings.test.js",
+        "test:fast": "node tests/smoke.js && node tests/bindings.test.js",
         "lint": "eslint .",
+        "gen:bindings": "node tools/extract-bindings.js && node tools/gen-modules.js",
         "example:single": "node examples/single.js",
         "example:multi": "node examples/multi-tenant.js"
     },
     "keywords": [
         "whatsapp",
-        "whatsapp-web.js",
+        "whatsapp-web",
+        "typescript",
         "puppeteer",
         "multi-tenant",
         "memory",
@@ -35,6 +41,8 @@
         "node": ">=18.0.0"
     },
     "devDependencies": {
-        "eslint": "^9.39.4"
+        "@types/node": "^22.10.2",
+        "eslint": "^9.39.4",
+        "typescript": "^5.7.2"
     }
 }

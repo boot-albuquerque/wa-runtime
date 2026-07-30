@@ -1,6 +1,10 @@
 node_modules/
 package-lock.json
 
+# build
+dist/
+*.tsbuildinfo
+
 # sessões e caches do whatsapp-web.js
 .sessions/
 .wwebjs_auth/

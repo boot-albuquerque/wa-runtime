@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "WABase64",
+    "members": [
+      "encodeB64"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WADeprecatedSendIq",
+    "members": [
+      "deprecatedCastStanza"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAJids",
+    "members": [
+      "toNewsletterJid"
+    ],
+    "files": [
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WALinkify",
+    "members": [
+      "findLink",
+      "findLinks"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAMediaCalculateFilehash",
+    "members": [
+      "getRandomFilehash"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAPhoneFindCC",
+    "members": [
+      "findCC"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WASmaxGroupsAddParticipantsRPC",
+    "members": [
+      "sendAddParticipantsRPC"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WASmaxGroupsMembershipRequestsActionRPC",
+    "members": [
+      "sendMembershipRequestsActionRPC"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWap",
+    "members": [
+      "generateId",
+      "wap"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebAltDeviceLinkingApi",
+    "members": [
+      "initializeAltDeviceLinking",
+      "initializeQRLinking",
+      "setPairingType",
+      "startAltLinkingFlow"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebApiContact",
+    "members": [
+      "getAlternateUserWid",
+      "getCurrentLid",
+      "getPhoneNumber"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Contact.js",
+      "structures/GroupChat.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebApiDeviceList",
+    "members": [
+      "getDeviceIds"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebApiMembershipApprovalRequestStore",
+    "members": [
+      "getMembershipApprovalRequests"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebApiMessageInfoStore",
+    "members": [
+      "queryMsgInfo"
+    ],
+    "files": [
+      "structures/Message.js"
+    ]
+  },
+  {
+    "id": "WAWebBizGatingUtils",
+    "members": [
+      "smbNotesV1Enabled"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebBizOrderBridge",
+    "members": [
+      "queryOrder"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebBizProductCatalogBridge",
+    "members": [
+      "queryProduct"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebBlockContactAction",
+    "members": [
+      "blockContact",
+      "unblockContact"
+    ],
+    "files": [
+      "structures/Contact.js"
+    ]
+  },
+  {
+    "id": "WAWebBotMessageSecret",
+    "members": [
+      "genBotMsgSecretFromMsgSecret"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebBotProfileCollection",
+    "members": [
+      "BotProfileCollection"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebCallCollection",
+    "members": [],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebChangeNewsletterOwnerAction",
+    "members": [
+      "changeNewsletterOwnerAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebChatClearBridge",
+    "members": [
+      "sendClear"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebChatForwardMessage",
+    "members": [
+      "forwardMessages"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebChatGetters",
+    "members": [
+      "getIsBroadcast",
+      "getIsNewsletter"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebChatLoadMessages",
+    "members": [
+      "loadEarlierMsgs"
+    ],
+    "files": [
+      "structures/Channel.js",
+      "structures/Chat.js"
+    ]
+  },
+  {
+    "id": "WAWebChatMessageSearch",
+    "members": [
+      "getSearchContext"
+    ],
+    "files": [
+      "util/InterfaceController.js"
+    ]
+  },
+  {
+    "id": "WAWebChatSendMessages",
+    "members": [
+      "sendGroupInviteMessage"
+    ],
+    "files": [
+      "Client.js",
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebChatStateBridge",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebCmd",
+    "members": [
+      "Cmd"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Message.js",
+      "util/InterfaceController.js"
+    ]
+  },
+  {
+    "id": "WAWebCollections",
+    "members": [
+      "Blocklist",
+      "BusinessProfile",
+      "Chat",
+      "Contact",
+      "Features",
+      "GroupMetadata",
+      "Label",
+      "Msg",
+      "NewsletterMetadataCollection",
+      "ProfilePicThumb",
+      "Reactions",
+      "Status",
+      "WAWebGroupMetadataCollection",
+      "WAWebNewsletterCollection",
+      "WAWebNewsletterMetadataCollection"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Contact.js",
+      "structures/GroupChat.js",
+      "structures/Message.js",
+      "util/Injected/Utils.js",
+      "util/InterfaceController.js"
+    ]
+  },
+  {
+    "id": "WAWebConnModel",
+    "members": [
+      "Conn",
+      "battery",
+      "plugged"
+    ],
+    "files": [
+      "Client.js",
+      "structures/ClientInfo.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebContactCollection",
+    "members": [
+      "getMeContact"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebContactGetters",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebContactProfilePicThumbBridge",
+    "members": [
+      "requestDeletePicture",
+      "requestProfilePicFromServer",
+      "sendSetPicture"
+    ],
+    "files": [
+      "Client.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebContactStatusBridge",
+    "members": [
+      "getStatus",
+      "setMyStatus"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Contact.js"
+    ]
+  },
+  {
+    "id": "WAWebDeleteChatAction",
+    "members": [
+      "sendDelete"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebDeleteContactAction",
+    "members": [
+      "deleteContactAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebDemoteNewsletterAdminAction",
+    "members": [
+      "demoteNewsletterAdmin"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebDrawerManager",
+    "members": [
+      "DrawerManager"
+    ],
+    "files": [
+      "util/InterfaceController.js"
+    ]
+  },
+  {
+    "id": "WAWebEditNewsletterMetadataAction",
+    "members": [
+      "editNewsletterMetadataAction"
+    ],
+    "files": [
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WAWebExitGroupAction",
+    "members": [
+      "sendExitGroup"
+    ],
+    "files": [
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebFindChatAction",
+    "members": [
+      "findOrCreateLatestChat"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebFindCommonGroupsContactAction",
+    "members": [
+      "findCommonGroups"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebFrontendVcardUtils",
+    "members": [
+      "vcardFromContactModel"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebGenerateEventCallLink",
+    "members": [
+      "createEventCallLink"
+    ],
+    "files": [
+      "Client.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebGetEphemeralFieldsMsgActionsUtils",
+    "members": [
+      "getEphemeralFields"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebGroupCreateJob",
+    "members": [
+      "createGroup"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebGroupInviteJob",
+    "members": [
+      "joinGroupViaInvite"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebGroupInviteV4Job",
+    "members": [
+      "joinGroupViaInviteV4"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebGroupModifyInfoJob",
+    "members": [
+      "setGroupDescription",
+      "setGroupSubject"
+    ],
+    "files": [
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebGroupQueryJob",
+    "members": [
+      "queryAndUpdateGroupMetadataById",
+      "queryGroupInvite",
+      "resetGroupInviteCode"
+    ],
+    "files": [
+      "Client.js",
+      "structures/GroupChat.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebImageUtils",
+    "members": [
+      "toWebpSticker"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebJidToWid",
+    "members": [
+      "newsletterJidToWid",
+      "userJidToUserWid"
+    ],
+    "files": [
+      "Client.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebL10N",
+    "members": [
+      "getRegion"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebLaunchSocketUtils",
+    "members": [
+      "refreshQR"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebLidMigrationUtils",
+    "members": [
+      "toPn"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebLinkPreviewChatAction",
+    "members": [
+      "getLinkPreview"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebLoadNewsletterPreviewChatAction",
+    "members": [
+      "loadNewsletterPreviewChat"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMediaDataUtils",
+    "members": [
+      "shouldUseMediaCache"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMediaInMemoryBlobCache",
+    "members": [
+      "InMemoryMediaBlobCache"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMediaOpaqueData",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMediaStorage",
+    "members": [
+      "getOrCreateMediaObject"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMediaUpdateMsg",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMexAcceptNewsletterAdminInviteJob",
+    "members": [
+      "acceptNewsletterAdminInvite"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebMexFetchGroupInviteCodeJob",
+    "members": [
+      "fetchMexGroupInviteCode"
+    ],
+    "files": [
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebMexFetchNewsletterSubscribersJob",
+    "members": [
+      "mexFetchNewsletterSubscribers"
+    ],
+    "files": [
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WAWebMexRevokeNewsletterAdminInviteJob",
+    "members": [
+      "revokeNewsletterAdminInvite"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebMiscBrowserUtils",
+    "members": [
+      "info"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebMmsMediaTypes",
+    "members": [
+      "castToV4",
+      "msgToMediaType"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebModifyParticipantsGroupAction",
+    "members": [
+      "demoteParticipants",
+      "promoteParticipants",
+      "removeParticipants"
+    ],
+    "files": [
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebMsgActionCapability",
+    "members": [
+      "canAdminRevokeMsg",
+      "canEditCaption",
+      "canEditText",
+      "canSenderRevokeMsg",
+      "canStarMsg"
+    ],
+    "files": [
+      "structures/Message.js"
+    ]
+  },
+  {
+    "id": "WAWebMsgDataFromModel",
+    "members": [
+      "msgDataFromMsgModel"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMsgKey",
+    "members": [
+      "fromString",
+      "newId"
+    ],
+    "files": [
+      "Client.js",
+      "structures/GroupChat.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebMsgReply",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterCreateQueryJob",
+    "members": [
+      "createNewsletterQuery"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterDeleteAction",
+    "members": [
+      "deleteNewsletterAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterDemoteAdminJob",
+    "members": [
+      "demoteNewsletterAdminAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterDirectorySearchAction",
+    "members": [
+      "fetchNewsletterDirectories"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterGatingUtils",
+    "members": [
+      "getMaxSubscriberNumber",
+      "isNewsletterCreationEnabled"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterMetadataQueryJob",
+    "members": [
+      "queryNewsletterMetadataByInviteCode"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterModelUtils",
+    "members": [
+      "ADMIN_NOTIFICATIONS",
+      "getRoleByIdentifier"
+    ],
+    "files": [
+      "structures/Channel.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterSendMessageJob",
+    "members": [
+      "sendNewsletterMessageJob"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterSendMsgAction",
+    "members": [
+      "sendNewsletterAdminInviteMessage"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterSubscribeAction",
+    "members": [
+      "subscribeToNewsletterAction"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterSubscriberListAction",
+    "members": [
+      "getSubscribersInContacts"
+    ],
+    "files": [
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterUnsubscribeAction",
+    "members": [
+      "unsubscribeFromNewsletterAction"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterUpdateMsgsRecordsJob",
+    "members": [
+      "addNewsletterMsgsRecords",
+      "updateNewsletterMsgRecord"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebNewsletterUpdateUserSettingJob",
+    "members": [
+      "updateNewsletterUserSetting"
+    ],
+    "files": [
+      "structures/Channel.js"
+    ]
+  },
+  {
+    "id": "WAWebNoteAction",
+    "members": [
+      "noteAddAction",
+      "retrieveOnlyNoteForChatJid"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebOfflineHandler",
+    "members": [
+      "OfflineMessageHandler"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebPhoneUtils",
+    "members": [
+      "formattedPhoneNumber"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebPinInChatSchema",
+    "members": [
+      "getTable"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebPinMsgConstants",
+    "members": [
+      "getPinExpiryDuration"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebPollsSendVoteMsgAction",
+    "members": [
+      "sendVote"
+    ],
+    "files": [
+      "structures/Message.js"
+    ]
+  },
+  {
+    "id": "WAWebPollsVotesSchema",
+    "members": [
+      "getTable"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebPrepRawMedia",
+    "members": [
+      "prepRawMedia"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebPresenceChatAction",
+    "members": [
+      "sendPresenceAvailable",
+      "sendPresenceUnavailable"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebQueryExistsJob",
+    "members": [
+      "queryWidExists"
+    ],
+    "files": [
+      "Client.js",
+      "structures/GroupChat.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebQuotedMsgModelUtils",
+    "members": [
+      "getQuotedMsgObj"
+    ],
+    "files": [
+      "structures/Message.js"
+    ]
+  },
+  {
+    "id": "WAWebRevokeStatusAction",
+    "members": [
+      "sendStatusRevokeMsgAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSaveContactAction",
+    "members": [
+      "saveContactAction"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSendEventEditMsgAction",
+    "members": [
+      "sendEventEditMessage"
+    ],
+    "files": [
+      "structures/Message.js"
+    ]
+  },
+  {
+    "id": "WAWebSendEventResponseMsgAction",
+    "members": [
+      "sendEventResponseMsg"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSendMessageEditAction",
+    "members": [
+      "sendMessageEdit"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebSendMsgChatAction",
+    "members": [
+      "addAndSendMsgToChat"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebSendNonMessageDataRequest",
+    "members": [
+      "sendPeerDataOperationRequest"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSendPinMessageAction",
+    "members": [
+      "sendPinInChatMsg"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebSendReactionMsgAction",
+    "members": [
+      "sendReactionToMsg"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSendStatusMsgAction",
+    "members": [],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebSetPropertyGroupAction",
+    "members": [
+      "setGroupProperty"
+    ],
+    "files": [
+      "structures/GroupChat.js"
+    ]
+  },
+  {
+    "id": "WAWebSetPushnameConnAction",
+    "members": [
+      "setPushname"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSignalStoreApi",
+    "members": [
+      "waSignalStore"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebSocketModel",
+    "members": [
+      "Socket"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebStartMediaUploadQpl",
+    "members": [
+      "startMediaUploadQpl"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebStatusGatingUtils",
+    "members": [
+      "canCheckStatusRankingPosterGating"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebStreamModel",
+    "members": [
+      "Stream"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebSyncGatingUtils",
+    "members": [],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebUpdateUnreadChatAction",
+    "members": [
+      "sendSeen"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebUploadManager",
+    "members": [
+      "encryptAndUpload"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebUserPrefsGeneral",
+    "members": [
+      "getAutoDownloadAudio",
+      "getAutoDownloadDocuments",
+      "getAutoDownloadPhotos",
+      "getAutoDownloadVideos",
+      "setAutoDownloadAudio",
+      "setAutoDownloadDocuments",
+      "setAutoDownloadPhotos",
+      "setAutoDownloadVideos"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebUserPrefsInfoStore",
+    "members": [
+      "waNoiseInfo"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebUserPrefsMeUser",
+    "members": [
+      "getMaybeMeLidUser",
+      "getMaybeMePnUser"
+    ],
+    "files": [
+      "Client.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebUserPrefsMultiDevice",
+    "members": [
+      "getADVSecretKey"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebUserPrefsNotifications",
+    "members": [
+      "getGlobalOfflineNotifications",
+      "setGlobalOfflineNotifications"
+    ],
+    "files": [
+      "Client.js"
+    ]
+  },
+  {
+    "id": "WAWebVcardGetNameFromParsed",
+    "members": [
+      "vcardGetNameFromParsed"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebVcardParsingUtils",
+    "members": [
+      "parseVcard"
+    ],
+    "files": [
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebWidFactory",
+    "members": [
+      "asUserWidOrThrow",
+      "createWid",
+      "createWidFromWidLike"
+    ],
+    "files": [
+      "Client.js",
+      "structures/Contact.js",
+      "structures/GroupChat.js",
+      "util/Injected/Utils.js"
+    ]
+  },
+  {
+    "id": "WAWebWidToJid",
+    "members": [
+      "widToGroupJid",
+      "widToUserJid"
+    ],
+    "files": [
+      "Client.js",
+      "util/Injected/Utils.js"
+    ]
+  }
+]
