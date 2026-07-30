@@ -1,0 +1,21 @@
+node_modules/
+package-lock.json
+
+# sessões e caches do whatsapp-web.js
+.sessions/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
