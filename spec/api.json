@@ -1,0 +1,4915 @@
+{
+  "$schema": "./api.schema.json",
+  "generatedBy": "tools/gen-spec.js",
+  "baseline": {
+    "project": "whatsapp-web.js",
+    "version": "1.34.7",
+    "commit": "942d236a11ad68807308b058303ba5256915979c",
+    "describe": "v1.34.7-5-g942d236",
+    "license": "Apache-2.0",
+    "vendoredAt": "vendor/whatsapp-web.js"
+  },
+  "summary": {
+    "surfaces": 34,
+    "methods": 266,
+    "events": 31,
+    "waModules": 129,
+    "ported": 0,
+    "pending": 266
+  },
+  "layers": {
+    "bindings": {
+      "status": "done",
+      "description": "Única fronteira com os internos do WhatsApp Web"
+    },
+    "page": {
+      "status": "pending",
+      "description": "Injeção, CDP, ciclo de vida da página"
+    },
+    "domain": {
+      "status": "pending",
+      "description": "Estruturas puras, testáveis sem browser"
+    },
+    "client": {
+      "status": "pending",
+      "description": "API pública"
+    },
+    "auth": {
+      "status": "pending",
+      "description": "Estratégias de autenticação e persistência"
+    },
+    "runtime": {
+      "status": "partial",
+      "description": "Pool, hibernação, memória — funciona, em JS"
+    }
+  },
+  "waModules": [
+    {
+      "id": "WABase64",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WADeprecatedSendIq",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAJids",
+      "usedBy": [
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WALinkify",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAMediaCalculateFilehash",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAPhoneFindCC",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WASmaxGroupsAddParticipantsRPC",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WASmaxGroupsMembershipRequestsActionRPC",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWap",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebAltDeviceLinkingApi",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebApiContact",
+      "usedBy": [
+        "Client.js",
+        "structures/Contact.js",
+        "structures/GroupChat.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebApiDeviceList",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebApiMembershipApprovalRequestStore",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebApiMessageInfoStore",
+      "usedBy": [
+        "structures/Message.js"
+      ]
+    },
+    {
+      "id": "WAWebBizGatingUtils",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebBizOrderBridge",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebBizProductCatalogBridge",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebBlockContactAction",
+      "usedBy": [
+        "structures/Contact.js"
+      ]
+    },
+    {
+      "id": "WAWebBotMessageSecret",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebBotProfileCollection",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebCallCollection",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebChangeNewsletterOwnerAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebChatClearBridge",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebChatForwardMessage",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebChatGetters",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebChatLoadMessages",
+      "usedBy": [
+        "structures/Channel.js",
+        "structures/Chat.js"
+      ]
+    },
+    {
+      "id": "WAWebChatMessageSearch",
+      "usedBy": [
+        "util/InterfaceController.js"
+      ]
+    },
+    {
+      "id": "WAWebChatSendMessages",
+      "usedBy": [
+        "Client.js",
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebChatStateBridge",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebCmd",
+      "usedBy": [
+        "Client.js",
+        "structures/Message.js",
+        "util/InterfaceController.js"
+      ]
+    },
+    {
+      "id": "WAWebCollections",
+      "usedBy": [
+        "Client.js",
+        "structures/Contact.js",
+        "structures/GroupChat.js",
+        "structures/Message.js",
+        "util/Injected/Utils.js",
+        "util/InterfaceController.js"
+      ]
+    },
+    {
+      "id": "WAWebConnModel",
+      "usedBy": [
+        "Client.js",
+        "structures/ClientInfo.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebContactCollection",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebContactGetters",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebContactProfilePicThumbBridge",
+      "usedBy": [
+        "Client.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebContactStatusBridge",
+      "usedBy": [
+        "Client.js",
+        "structures/Contact.js"
+      ]
+    },
+    {
+      "id": "WAWebDeleteChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebDeleteContactAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebDemoteNewsletterAdminAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebDrawerManager",
+      "usedBy": [
+        "util/InterfaceController.js"
+      ]
+    },
+    {
+      "id": "WAWebEditNewsletterMetadataAction",
+      "usedBy": [
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WAWebExitGroupAction",
+      "usedBy": [
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebFindChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebFindCommonGroupsContactAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebFrontendVcardUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebGenerateEventCallLink",
+      "usedBy": [
+        "Client.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebGetEphemeralFieldsMsgActionsUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebGroupCreateJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebGroupInviteJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebGroupInviteV4Job",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebGroupModifyInfoJob",
+      "usedBy": [
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebGroupQueryJob",
+      "usedBy": [
+        "Client.js",
+        "structures/GroupChat.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebImageUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebJidToWid",
+      "usedBy": [
+        "Client.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebL10N",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebLaunchSocketUtils",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebLidMigrationUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebLinkPreviewChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebLoadNewsletterPreviewChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMediaDataUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMediaInMemoryBlobCache",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMediaOpaqueData",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMediaStorage",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMediaUpdateMsg",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMexAcceptNewsletterAdminInviteJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebMexFetchGroupInviteCodeJob",
+      "usedBy": [
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebMexFetchNewsletterSubscribersJob",
+      "usedBy": [
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WAWebMexRevokeNewsletterAdminInviteJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebMiscBrowserUtils",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebMmsMediaTypes",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebModifyParticipantsGroupAction",
+      "usedBy": [
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebMsgActionCapability",
+      "usedBy": [
+        "structures/Message.js"
+      ]
+    },
+    {
+      "id": "WAWebMsgDataFromModel",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMsgKey",
+      "usedBy": [
+        "Client.js",
+        "structures/GroupChat.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebMsgReply",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterCreateQueryJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterDeleteAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterDemoteAdminJob",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterDirectorySearchAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterGatingUtils",
+      "usedBy": [
+        "Client.js",
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterMetadataQueryJob",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterModelUtils",
+      "usedBy": [
+        "structures/Channel.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterSendMessageJob",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterSendMsgAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterSubscribeAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterSubscriberListAction",
+      "usedBy": [
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterUnsubscribeAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterUpdateMsgsRecordsJob",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebNewsletterUpdateUserSettingJob",
+      "usedBy": [
+        "structures/Channel.js"
+      ]
+    },
+    {
+      "id": "WAWebNoteAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebOfflineHandler",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebPhoneUtils",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebPinInChatSchema",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebPinMsgConstants",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebPollsSendVoteMsgAction",
+      "usedBy": [
+        "structures/Message.js"
+      ]
+    },
+    {
+      "id": "WAWebPollsVotesSchema",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebPrepRawMedia",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebPresenceChatAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebQueryExistsJob",
+      "usedBy": [
+        "Client.js",
+        "structures/GroupChat.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebQuotedMsgModelUtils",
+      "usedBy": [
+        "structures/Message.js"
+      ]
+    },
+    {
+      "id": "WAWebRevokeStatusAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSaveContactAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSendEventEditMsgAction",
+      "usedBy": [
+        "structures/Message.js"
+      ]
+    },
+    {
+      "id": "WAWebSendEventResponseMsgAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSendMessageEditAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebSendMsgChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebSendNonMessageDataRequest",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSendPinMessageAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebSendReactionMsgAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSendStatusMsgAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebSetPropertyGroupAction",
+      "usedBy": [
+        "structures/GroupChat.js"
+      ]
+    },
+    {
+      "id": "WAWebSetPushnameConnAction",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSignalStoreApi",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebSocketModel",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebStartMediaUploadQpl",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebStatusGatingUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebStreamModel",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebSyncGatingUtils",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebUpdateUnreadChatAction",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebUploadManager",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebUserPrefsGeneral",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebUserPrefsInfoStore",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebUserPrefsMeUser",
+      "usedBy": [
+        "Client.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebUserPrefsMultiDevice",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebUserPrefsNotifications",
+      "usedBy": [
+        "Client.js"
+      ]
+    },
+    {
+      "id": "WAWebVcardGetNameFromParsed",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebVcardParsingUtils",
+      "usedBy": [
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebWidFactory",
+      "usedBy": [
+        "Client.js",
+        "structures/Contact.js",
+        "structures/GroupChat.js",
+        "util/Injected/Utils.js"
+      ]
+    },
+    {
+      "id": "WAWebWidToJid",
+      "usedBy": [
+        "Client.js",
+        "util/Injected/Utils.js"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "key": "AUTHENTICATED",
+      "name": "authenticated",
+      "status": "pending"
+    },
+    {
+      "key": "AUTHENTICATION_FAILURE",
+      "name": "auth_failure",
+      "status": "pending"
+    },
+    {
+      "key": "READY",
+      "name": "ready",
+      "status": "pending"
+    },
+    {
+      "key": "CHAT_REMOVED",
+      "name": "chat_removed",
+      "status": "pending"
+    },
+    {
+      "key": "CHAT_ARCHIVED",
+      "name": "chat_archived",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_RECEIVED",
+      "name": "message",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_CIPHERTEXT",
+      "name": "message_ciphertext",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_CIPHERTEXT_FAILED",
+      "name": "message_ciphertext_failed",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_CREATE",
+      "name": "message_create",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_REVOKED_EVERYONE",
+      "name": "message_revoke_everyone",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_REVOKED_ME",
+      "name": "message_revoke_me",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_ACK",
+      "name": "message_ack",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_EDIT",
+      "name": "message_edit",
+      "status": "pending"
+    },
+    {
+      "key": "UNREAD_COUNT",
+      "name": "unread_count",
+      "status": "pending"
+    },
+    {
+      "key": "MESSAGE_REACTION",
+      "name": "message_reaction",
+      "status": "pending"
+    },
+    {
+      "key": "MEDIA_UPLOADED",
+      "name": "media_uploaded",
+      "status": "pending"
+    },
+    {
+      "key": "CONTACT_CHANGED",
+      "name": "contact_changed",
+      "status": "pending"
+    },
+    {
+      "key": "GROUP_JOIN",
+      "name": "group_join",
+      "status": "pending"
+    },
+    {
+      "key": "GROUP_LEAVE",
+      "name": "group_leave",
+      "status": "pending"
+    },
+    {
+      "key": "GROUP_ADMIN_CHANGED",
+      "name": "group_admin_changed",
+      "status": "pending"
+    },
+    {
+      "key": "GROUP_MEMBERSHIP_REQUEST",
+      "name": "group_membership_request",
+      "status": "pending"
+    },
+    {
+      "key": "GROUP_UPDATE",
+      "name": "group_update",
+      "status": "pending"
+    },
+    {
+      "key": "QR_RECEIVED",
+      "name": "qr",
+      "status": "pending"
+    },
+    {
+      "key": "CODE_RECEIVED",
+      "name": "code",
+      "status": "pending"
+    },
+    {
+      "key": "LOADING_SCREEN",
+      "name": "loading_screen",
+      "status": "pending"
+    },
+    {
+      "key": "DISCONNECTED",
+      "name": "disconnected",
+      "status": "pending"
+    },
+    {
+      "key": "STATE_CHANGED",
+      "name": "change_state",
+      "status": "pending"
+    },
+    {
+      "key": "BATTERY_CHANGED",
+      "name": "change_battery",
+      "status": "pending"
+    },
+    {
+      "key": "INCOMING_CALL",
+      "name": "call",
+      "status": "pending"
+    },
+    {
+      "key": "REMOTE_SESSION_SAVED",
+      "name": "remote_session_saved",
+      "status": "pending"
+    },
+    {
+      "key": "VOTE_UPDATE",
+      "name": "vote_update",
+      "status": "pending"
+    }
+  ],
+  "surfaces": {
+    "BaseAuthStrategy": {
+      "source": "src/authStrategies/BaseAuthStrategy.js",
+      "layer": "auth",
+      "typed": false,
+      "methodCount": 9,
+      "methods": [
+        {
+          "name": "setup",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "client",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:7",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "beforeBrowserInitialized",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:11",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "afterBrowserInitialized",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:12",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "onAuthenticationNeeded",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:13",
+          "bodyLines": 7,
+          "status": "pending"
+        },
+        {
+          "name": "getAuthEventPayload",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:21",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "afterAuthReady",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:22",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "disconnect",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:23",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "destroy",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:24",
+          "bodyLines": 1,
+          "status": "pending"
+        },
+        {
+          "name": "logout",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/BaseAuthStrategy.js:25",
+          "bodyLines": 1,
+          "status": "pending"
+        }
+      ]
+    },
+    "LocalAuth": {
+      "source": "src/authStrategies/LocalAuth.js",
+      "layer": "auth",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "beforeBrowserInitialized",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/LocalAuth.js:29",
+          "bodyLines": 25,
+          "status": "pending"
+        },
+        {
+          "name": "logout",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/LocalAuth.js:55",
+          "bodyLines": 13,
+          "status": "pending"
+        }
+      ]
+    },
+    "RemoteAuth": {
+      "source": "src/authStrategies/RemoteAuth.js",
+      "layer": "auth",
+      "typed": true,
+      "methodCount": 13,
+      "methods": [
+        {
+          "name": "beforeBrowserInitialized",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:66",
+          "bodyLines": 26,
+          "status": "pending"
+        },
+        {
+          "name": "logout",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:93",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "destroy",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:97",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "disconnect",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:101",
+          "bodyLines": 15,
+          "status": "pending"
+        },
+        {
+          "name": "afterAuthReady",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:117",
+          "bodyLines": 15,
+          "status": "pending"
+        },
+        {
+          "name": "storeRemoteSession",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "options",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:133",
+          "bodyLines": 28,
+          "status": "pending"
+        },
+        {
+          "name": "extractRemoteSession",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:162",
+          "bodyLines": 28,
+          "status": "pending"
+        },
+        {
+          "name": "deleteRemoteSession",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:191",
+          "bodyLines": 7,
+          "status": "pending"
+        },
+        {
+          "name": "compressSession",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:199",
+          "bodyLines": 22,
+          "status": "pending"
+        },
+        {
+          "name": "unCompressSession",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "compressedSessionPath",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:222",
+          "bodyLines": 15,
+          "status": "pending"
+        },
+        {
+          "name": "copyByRequiredDirs",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "from, to",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:238",
+          "bodyLines": 13,
+          "status": "pending"
+        },
+        {
+          "name": "isValidPath",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "path",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:252",
+          "bodyLines": 8,
+          "status": "pending"
+        },
+        {
+          "name": "delay",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "ms",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/authStrategies/RemoteAuth.js:261",
+          "bodyLines": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "Client": {
+      "source": "src/Client.js",
+      "layer": "client",
+      "typed": true,
+      "methodCount": 86,
+      "methods": [
+        {
+          "name": "inject",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WABase64",
+            "WAWebCmd",
+            "WAWebConnModel",
+            "WAWebOfflineHandler",
+            "WAWebSignalStoreApi",
+            "WAWebSocketModel",
+            "WAWebUserPrefsInfoStore",
+            "WAWebUserPrefsMeUser",
+            "WAWebUserPrefsMultiDevice"
+          ],
+          "evaluateCalls": 6,
+          "source": "src/Client.js:113",
+          "bodyLines": 351,
+          "status": "pending"
+        },
+        {
+          "name": "initialize",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:468",
+          "bodyLines": 70,
+          "status": "pending",
+          "signature": "initialize(): Promise<void>"
+        },
+        {
+          "name": "_registerFramenavigatedHandler",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:539",
+          "bodyLines": 27,
+          "status": "pending"
+        },
+        {
+          "name": "requestPairingCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "phoneNumber, showNotification = true, intervalMs = 180000,",
+          "usesModules": [
+            "WAWebAltDeviceLinkingApi",
+            "WAWebSocketModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:574",
+          "bodyLines": 41,
+          "status": "pending",
+          "signature": "requestPairingCode(phoneNumber: string, showNotification?: boolean, intervalMs?: number): Promise<string>"
+        },
+        {
+          "name": "cancelPairingCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebAltDeviceLinkingApi",
+            "WAWebLaunchSocketUtils"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:623",
+          "bodyLines": 12,
+          "status": "pending",
+          "signature": "cancelPairingCode(): Promise<void>"
+        },
+        {
+          "name": "attachEventListeners",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCallCollection",
+            "WAWebCollections",
+            "WAWebConnModel",
+            "WAWebSocketModel",
+            "WAWebSyncGatingUtils"
+          ],
+          "evaluateCalls": 2,
+          "source": "src/Client.js:641",
+          "bodyLines": 654,
+          "status": "pending"
+        },
+        {
+          "name": "initWebVersionCache",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:1296",
+          "bodyLines": 33,
+          "status": "pending"
+        },
+        {
+          "name": "destroy",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:1333",
+          "bodyLines": 11,
+          "status": "pending",
+          "signature": "destroy(): Promise<void>"
+        },
+        {
+          "name": "logout",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebSocketModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1348",
+          "bodyLines": 15,
+          "status": "pending",
+          "signature": "logout(): Promise<void>"
+        },
+        {
+          "name": "getWWebVersion",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1368",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "getWWebVersion(): Promise<string>"
+        },
+        {
+          "name": "setDeviceName",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "deviceName, browserName",
+          "usesModules": [
+            "WAWebMiscBrowserUtils"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1374",
+          "bodyLines": 17,
+          "status": "pending"
+        },
+        {
+          "name": "sendSeen",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1398",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "sendSeen(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "sendMessage",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId, content, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:1445",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "sendMessage(chatId: string, content: MessageContent, options?: MessageSendOptions): Promise<Message>"
+        },
+        {
+          "name": "sendReaction",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "messageId, reaction",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebSendReactionMsgAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1626",
+          "bodyLines": 20,
+          "status": "pending",
+          "signature": "sendReaction(messageId: string, reaction: string): Promise<void>"
+        },
+        {
+          "name": "sendChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId, channelId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:1659",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "sendChannelAdminInvite(chatId: string, channelId: string, options?: { comment?: string }): Promise<boolean>"
+        },
+        {
+          "name": "searchMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "query, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:1704",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "searchMessages(query: string, options?: { chatId?: string; page?: number; limit?: number }): Promise<Message[]>"
+        },
+        {
+          "name": "getChats",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1727",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getChats(): Promise<Chat[]>"
+        },
+        {
+          "name": "getChannels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1739",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getChannels(): Promise<Channel[]>"
+        },
+        {
+          "name": "getChatById",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1752",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "getChatById(chatId: string): Promise<Chat>"
+        },
+        {
+          "name": "getChannelByInviteCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "inviteCode",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1764",
+          "bodyLines": 15,
+          "status": "pending",
+          "signature": "getChannelByInviteCode(inviteCode: string): Promise<Channel>"
+        },
+        {
+          "name": "getContacts",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1784",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getContacts(): Promise<Contact[]>"
+        },
+        {
+          "name": "getContactById",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "contactId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1797",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getContactById(contactId: string): Promise<Contact>"
+        },
+        {
+          "name": "getMessageById",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "messageId",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1810",
+          "bodyLines": 21,
+          "status": "pending",
+          "signature": "getMessageById(messageId: string): Promise<Message>"
+        },
+        {
+          "name": "getPinnedMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebPinInChatSchema",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1837",
+          "bodyLines": 37,
+          "status": "pending",
+          "signature": "getPinnedMessages(chatId: string): Promise<[Message] | []>"
+        },
+        {
+          "name": "getInviteInfo",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "inviteCode",
+          "usesModules": [
+            "WAWebGroupQueryJob"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1880",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getInviteInfo(inviteCode: string): Promise<object>"
+        },
+        {
+          "name": "acceptInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "inviteCode",
+          "usesModules": [
+            "WAWebGroupInviteJob"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1893",
+          "bodyLines": 9,
+          "status": "pending",
+          "signature": "acceptInvite(inviteCode: string): Promise<string>"
+        },
+        {
+          "name": "acceptChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId",
+          "usesModules": [
+            "WAWebMexAcceptNewsletterAdminInviteJob"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1908",
+          "bodyLines": 13,
+          "status": "pending",
+          "signature": "acceptChannelAdminInvite(channelId: string): Promise<boolean>"
+        },
+        {
+          "name": "revokeChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId, userId",
+          "usesModules": [
+            "WAWebMexRevokeNewsletterAdminInviteJob",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1928",
+          "bodyLines": 20,
+          "status": "pending",
+          "signature": "revokeChannelAdminInvite(channelId: string, userId: string): Promise<boolean>"
+        },
+        {
+          "name": "demoteChannelAdmin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId, userId",
+          "usesModules": [
+            "WAWebDemoteNewsletterAdminAction",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1955",
+          "bodyLines": 20,
+          "status": "pending",
+          "signature": "demoteChannelAdmin(channelId: string, userId: string): Promise<boolean>"
+        },
+        {
+          "name": "acceptGroupV4Invite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "inviteInfo",
+          "usesModules": [
+            "WAWebGroupInviteV4Job",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:1981",
+          "bodyLines": 17,
+          "status": "pending",
+          "signature": "acceptGroupV4Invite: ( inviteV4: InviteV4Data, ) => Promise<{ status: number }>"
+        },
+        {
+          "name": "setStatus",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "status",
+          "usesModules": [
+            "WAWebContactStatusBridge"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2003",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "setStatus(status: string): Promise<void>"
+        },
+        {
+          "name": "setDisplayName",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "displayName",
+          "usesModules": [
+            "WAWebConnModel",
+            "WAWebSetPushnameConnAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2017",
+          "bodyLines": 12,
+          "status": "pending",
+          "signature": "setDisplayName(displayName: string): Promise<boolean>"
+        },
+        {
+          "name": "getState",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebSocketModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2034",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "getState(): Promise<WAState>"
+        },
+        {
+          "name": "sendPresenceAvailable",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebPresenceChatAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2043",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "sendPresenceAvailable(): Promise<void>"
+        },
+        {
+          "name": "sendPresenceUnavailable",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebPresenceChatAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2054",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "sendPresenceUnavailable(): Promise<void>"
+        },
+        {
+          "name": "archiveChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2066",
+          "bodyLines": 9,
+          "status": "pending",
+          "signature": "archiveChat(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "unarchiveChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2080",
+          "bodyLines": 9,
+          "status": "pending",
+          "signature": "unarchiveChat(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "pinChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2094",
+          "bodyLines": 22,
+          "status": "pending",
+          "signature": "pinChat(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "unpinChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2121",
+          "bodyLines": 12,
+          "status": "pending",
+          "signature": "unpinChat(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "muteChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId, unmuteDate",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2140",
+          "bodyLines": 4,
+          "status": "pending",
+          "signature": "muteChat(chatId: string, unmuteDate?: Date): Promise<{ isMuted: boolean; muteExpiration: number }>"
+        },
+        {
+          "name": "unmuteChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2150",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "unmuteChat(chatId: string): Promise<{ isMuted: boolean; muteExpiration: number }>"
+        },
+        {
+          "name": "_muteUnmuteChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId, action, unmuteDateTs",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2161",
+          "bodyLines": 24,
+          "status": "pending"
+        },
+        {
+          "name": "markChatUnread",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2190",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "markChatUnread(chatId: string): Promise<void>"
+        },
+        {
+          "name": "getProfilePicUrl",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "contactId",
+          "usesModules": [
+            "WAWebContactProfilePicThumbBridge"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2204",
+          "bodyLines": 15,
+          "status": "pending",
+          "signature": "getProfilePicUrl(contactId: string): Promise<string>"
+        },
+        {
+          "name": "getCommonGroups",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "contactId",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebFindCommonGroupsContactAction",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2225",
+          "bodyLines": 33,
+          "status": "pending",
+          "signature": "getCommonGroups(contactId: string): Promise<ChatId[]>"
+        },
+        {
+          "name": "resetState",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebSocketModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2262",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "resetState(): Promise<void>"
+        },
+        {
+          "name": "isRegisteredUser",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "id",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2273",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "isRegisteredUser(contactId: string): Promise<boolean>"
+        },
+        {
+          "name": "getNumberId",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "number",
+          "usesModules": [
+            "WAWebQueryExistsJob",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2283",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "getNumberId(number: string): Promise<ContactId | null>"
+        },
+        {
+          "name": "getFormattedNumber",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "number",
+          "usesModules": [
+            "WAWebPhoneUtils"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2303",
+          "bodyLines": 12,
+          "status": "pending",
+          "signature": "getFormattedNumber(number: string): Promise<string>"
+        },
+        {
+          "name": "getCountryCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "number",
+          "usesModules": [
+            "WAPhoneFindCC"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2321",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getCountryCode(number: string): Promise<string>"
+        },
+        {
+          "name": "createGroup",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "title, participants = [], options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2369",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "createGroup(title: string, participants?: string | Contact | Contact[] | string[], options?: CreateGroupOptions): Promise<CreateGroupResult | string>"
+        },
+        {
+          "name": "createChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "title, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2529",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "createChannel(title: string, options?: CreateChannelOptions): Promise<CreateChannelResult | string>"
+        },
+        {
+          "name": "subscribeToChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2588",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "subscribeToChannel(channelId: string): Promise<boolean>"
+        },
+        {
+          "name": "unsubscribeFromChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId, options",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2609",
+          "bodyLines": 13,
+          "status": "pending",
+          "signature": "unsubscribeFromChannel(channelId: string, options?: UnsubscribeOptions): Promise<boolean>"
+        },
+        {
+          "name": "transferChannelOwnership",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId, newOwnerId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2637",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "transferChannelOwnership(channelId: string, newOwnerId: string, options?: TransferChannelOwnershipOptions): Promise<boolean>"
+        },
+        {
+          "name": "searchChannels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "searchOptions = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:2704",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "searchChannels(searchOptions: SearchChannelsOptions): Promise<Array<Channel> | []>"
+        },
+        {
+          "name": "deleteChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "channelId",
+          "usesModules": [
+            "WAWebNewsletterDeleteAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2784",
+          "bodyLines": 17,
+          "status": "pending",
+          "signature": "deleteChannel(channelId: string): Promise<boolean>"
+        },
+        {
+          "name": "getLabels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2806",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getLabels(): Promise<Label[]>"
+        },
+        {
+          "name": "getBroadcasts",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2818",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "getBroadcasts(): Promise<Broadcast[]>"
+        },
+        {
+          "name": "getBroadcastById",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "contactId",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2830",
+          "bodyLines": 18,
+          "status": "pending",
+          "signature": "getBroadcastById(contactId: string): Promise<Broadcast>"
+        },
+        {
+          "name": "revokeStatusMessage",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "messageId",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebRevokeStatusAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2854",
+          "bodyLines": 24,
+          "status": "pending",
+          "signature": "revokeStatusMessage(messageId: string): Promise<void>"
+        },
+        {
+          "name": "getLabelById",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "labelId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2884",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getLabelById(labelId: string): Promise<Label>"
+        },
+        {
+          "name": "getChatLabels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2897",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getChatLabels(chatId: string): Promise<Label[]>"
+        },
+        {
+          "name": "getChatsByLabelId",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "labelId",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2910",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "getChatsByLabelId(labelId: string): Promise<Chat[]>"
+        },
+        {
+          "name": "getBlockedContacts",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2929",
+          "bodyLines": 15,
+          "status": "pending",
+          "signature": "getBlockedContacts(): Promise<Contact[]>"
+        },
+        {
+          "name": "setProfilePicture",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "media",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2950",
+          "bodyLines": 11,
+          "status": "pending",
+          "signature": "setProfilePicture(media: MessageMedia): Promise<boolean>"
+        },
+        {
+          "name": "deleteProfilePicture",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2966",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "deleteProfilePicture(): Promise<boolean>"
+        },
+        {
+          "name": "addOrRemoveLabels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "labelIds, chatIds",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebConnModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:2980",
+          "bodyLines": 38,
+          "status": "pending",
+          "signature": "addOrRemoveLabels(labelIds: Array<number | string>, chatIds: Array<string>): Promise<void>"
+        },
+        {
+          "name": "getGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "groupId",
+          "usesModules": [
+            "WAWebApiMembershipApprovalRequestStore",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3034",
+          "bodyLines": 10,
+          "status": "pending",
+          "signature": "getGroupMembershipRequests(groupId: string): Promise<Array<GroupMembershipRequest>>"
+        },
+        {
+          "name": "approveGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "groupId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:3066",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "approveGroupMembershipRequests(groupId: string, options: MembershipRequestActionOptions): Promise<Array<MembershipRequestActionResult>>"
+        },
+        {
+          "name": "rejectGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "groupId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/Client.js:3088",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "rejectGroupMembershipRequests(groupId: string, options: MembershipRequestActionOptions): Promise<Array<MembershipRequestActionResult>>"
+        },
+        {
+          "name": "setAutoDownloadAudio",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "flag",
+          "usesModules": [
+            "WAWebUserPrefsGeneral"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3108",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setAutoDownloadAudio(flag: boolean): Promise<void>"
+        },
+        {
+          "name": "setAutoDownloadDocuments",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "flag",
+          "usesModules": [
+            "WAWebUserPrefsGeneral"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3127",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setAutoDownloadDocuments(flag: boolean): Promise<void>"
+        },
+        {
+          "name": "setAutoDownloadPhotos",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "flag",
+          "usesModules": [
+            "WAWebUserPrefsGeneral"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3146",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setAutoDownloadPhotos(flag: boolean): Promise<void>"
+        },
+        {
+          "name": "setAutoDownloadVideos",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "flag",
+          "usesModules": [
+            "WAWebUserPrefsGeneral"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3165",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setAutoDownloadVideos(flag: boolean): Promise<void>"
+        },
+        {
+          "name": "setBackgroundSync",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "flag",
+          "usesModules": [
+            "WAWebUserPrefsNotifications"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3186",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setBackgroundSync(flag: boolean): Promise<void>"
+        },
+        {
+          "name": "getContactDeviceCount",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userId",
+          "usesModules": [
+            "WAWebApiDeviceList",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3208",
+          "bodyLines": 18,
+          "status": "pending",
+          "signature": "getContactDeviceCount(userId: string): Promise<number>"
+        },
+        {
+          "name": "syncHistory",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebSendNonMessageDataRequest",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3232",
+          "bodyLines": 17,
+          "status": "pending",
+          "signature": "syncHistory(chatId: string): Promise<boolean>"
+        },
+        {
+          "name": "createCallLink",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "startTime, callType",
+          "usesModules": [
+            "WAWebGenerateEventCallLink"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3256",
+          "bodyLines": 24,
+          "status": "pending",
+          "signature": "createCallLink(startTime: Date, callType: string): Promise<string>"
+        },
+        {
+          "name": "sendResponseToScheduledEvent",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "response, eventMessageId",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebSendEventResponseMsgAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3287",
+          "bodyLines": 23,
+          "status": "pending",
+          "signature": "sendResponseToScheduledEvent(response: number, eventMessageId: string): Promise<boolean>"
+        },
+        {
+          "name": "saveOrEditAddressbookContact",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "phoneNumber, firstName, lastName, syncToAddressbook = false,",
+          "usesModules": [
+            "WAWebSaveContactAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3319",
+          "bodyLines": 20,
+          "status": "pending",
+          "signature": "saveOrEditAddressbookContact(phoneNumber: string, firstName: string, lastName: string, syncToAddressbook?: boolean): Promise<void>"
+        },
+        {
+          "name": "deleteAddressbookContact",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "phoneNumber",
+          "usesModules": [
+            "WAWebDeleteContactAction",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3350",
+          "bodyLines": 10,
+          "status": "pending",
+          "signature": "deleteAddressbookContact(honeNumber: string): Promise<void>"
+        },
+        {
+          "name": "getContactLidAndPhone",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userIds",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3366",
+          "bodyLines": 17,
+          "status": "pending",
+          "signature": "getContactLidAndPhone(userIds: string[]): Promise<{ lid: string; pn: string }[]>"
+        },
+        {
+          "name": "addOrEditCustomerNote",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userId, note",
+          "usesModules": [
+            "WAWebBizGatingUtils",
+            "WAWebNoteAction",
+            "WAWebWidFactory",
+            "WAWebWidToJid"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3391",
+          "bodyLines": 24,
+          "status": "pending",
+          "signature": "addOrEditCustomerNote(userId: string, note: string): Promise<void>"
+        },
+        {
+          "name": "getCustomerNote",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userId",
+          "usesModules": [
+            "WAWebBizGatingUtils",
+            "WAWebJidToWid",
+            "WAWebNoteAction",
+            "WAWebWidFactory",
+            "WAWebWidToJid"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3429",
+          "bodyLines": 27,
+          "status": "pending",
+          "signature": "getCustomerNote(userId: string): Promise<{ chatId: string; content: string; createdAt: number; id: string; modifiedAt: number; type: string; }>"
+        },
+        {
+          "name": "getPollVotes",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "messageId",
+          "usesModules": [
+            "WAWebMsgKey",
+            "WAWebPollsVotesSchema"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/Client.js:3462",
+          "bodyLines": 29,
+          "status": "pending",
+          "signature": "getPollVotes(messageId: string): Promise<PollVote[]>"
+        }
+      ]
+    },
+    "ChatFactory": {
+      "source": "src/factories/ChatFactory.js",
+      "layer": "support",
+      "typed": false,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "create",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "client, data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/factories/ChatFactory.js:7",
+          "bodyLines": 11,
+          "status": "pending"
+        }
+      ]
+    },
+    "ContactFactory": {
+      "source": "src/factories/ContactFactory.js",
+      "layer": "support",
+      "typed": false,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "create",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "client, data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/factories/ContactFactory.js:6",
+          "bodyLines": 7,
+          "status": "pending"
+        }
+      ]
+    },
+    "Base": {
+      "source": "src/structures/Base.js",
+      "layer": "domain",
+      "typed": false,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "_clone",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Base.js:14",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Base.js:18",
+          "bodyLines": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "Broadcast": {
+      "source": "src/structures/Broadcast.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 3,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Broadcast.js:16",
+          "bodyLines": 33,
+          "status": "pending"
+        },
+        {
+          "name": "getChat",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Broadcast.js:54",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getChat: () => Promise<Chat>"
+        },
+        {
+          "name": "getContact",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Broadcast.js:62",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getContact: () => Promise<Contact>"
+        }
+      ]
+    },
+    "BusinessContact": {
+      "source": "src/structures/BusinessContact.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/BusinessContact.js:9",
+          "bodyLines": 8,
+          "status": "pending"
+        }
+      ]
+    },
+    "Buttons": {
+      "source": "src/structures/Buttons.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_format",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "buttons",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Buttons.js:73",
+          "bodyLines": 10,
+          "status": "pending"
+        }
+      ]
+    },
+    "Call": {
+      "source": "src/structures/Call.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Call.js:15",
+          "bodyLines": 49,
+          "status": "pending"
+        },
+        {
+          "name": "reject",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Call.js:68",
+          "bodyLines": 9,
+          "status": "pending",
+          "signature": "reject: () => Promise<void>"
+        }
+      ]
+    },
+    "Channel": {
+      "source": "src/structures/Channel.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 19,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:24",
+          "bodyLines": 74,
+          "status": "pending"
+        },
+        {
+          "name": "getSubscribers",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "limit",
+          "usesModules": [
+            "WAWebMexFetchNewsletterSubscribersJob",
+            "WAWebNewsletterGatingUtils",
+            "WAWebNewsletterSubscriberListAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Channel.js:104",
+          "bodyLines": 28,
+          "status": "pending",
+          "signature": "getSubscribers(limit?: number): Promise<{ contact: Contact; role: string }[]>"
+        },
+        {
+          "name": "setSubject",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "newSubject",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:138",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "setSubject(newSubject: string): Promise<boolean>"
+        },
+        {
+          "name": "setDescription",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "newDescription",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:152",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "setDescription(newDescription: string): Promise<boolean>"
+        },
+        {
+          "name": "setProfilePicture",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "newProfilePicture",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:166",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "setProfilePicture(newProfilePicture: MessageMedia): Promise<boolean>"
+        },
+        {
+          "name": "setReactionSetting",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "reactionCode",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:183",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "setReactionSetting(reactionCode: number): Promise<boolean>"
+        },
+        {
+          "name": "mute",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:202",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "mute(): Promise<boolean>"
+        },
+        {
+          "name": "unmute",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:215",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "unmute(): Promise<boolean>"
+        },
+        {
+          "name": "sendMessage",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "content, options",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:238",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "sendMessage(content: string | MessageMedia, options?: MessageSendChannelOptions): Promise<Message>"
+        },
+        {
+          "name": "sendSeen",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:246",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "sendSeen(): Promise<boolean>"
+        },
+        {
+          "name": "sendChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:261",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "sendChannelAdminInvite(chatId: string, options?: { comment?: string }): Promise<boolean>"
+        },
+        {
+          "name": "acceptChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:273",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "acceptChannelAdminInvite(): Promise<boolean>"
+        },
+        {
+          "name": "revokeChannelAdminInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userId",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:282",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "revokeChannelAdminInvite(userId: string): Promise<boolean>"
+        },
+        {
+          "name": "demoteChannelAdmin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "userId",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:294",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "demoteChannelAdmin(userId: string): Promise<boolean>"
+        },
+        {
+          "name": "transferChannelOwnership",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "newOwnerId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:311",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "transferChannelOwnership(newOwnerId: string, options?: TransferChannelOwnershipOptions): Promise<boolean>"
+        },
+        {
+          "name": "fetchMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "searchOptions",
+          "usesModules": [
+            "WAWebChatLoadMessages"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Channel.js:326",
+          "bodyLines": 48,
+          "status": "pending",
+          "signature": "fetchMessages: ( searchOptions: MessageSearchOptions, ) => Promise<Message[]>"
+        },
+        {
+          "name": "deleteChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Channel.js:379",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "deleteChannel(): Promise<boolean>"
+        },
+        {
+          "name": "_setChannelMetadata",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "value, property",
+          "usesModules": [
+            "WAWebEditNewsletterMetadataAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Channel.js:389",
+          "bodyLines": 35,
+          "status": "pending"
+        },
+        {
+          "name": "_muteUnmuteChannel",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "action",
+          "usesModules": [
+            "WAJids",
+            "WAWebNewsletterModelUtils",
+            "WAWebNewsletterUpdateUserSettingJob"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Channel.js:430",
+          "bodyLines": 31,
+          "status": "pending"
+        }
+      ]
+    },
+    "Chat": {
+      "source": "src/structures/Chat.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 23,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:16",
+          "bodyLines": 77,
+          "status": "pending"
+        },
+        {
+          "name": "sendMessage",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "content, options",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:100",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "sendMessage: ( content: MessageContent, options?: MessageSendOptions, ) => Promise<Message>"
+        },
+        {
+          "name": "sendSeen",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:108",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "sendSeen: () => Promise<boolean>"
+        },
+        {
+          "name": "clearMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:116",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "clearMessages: () => Promise<boolean>"
+        },
+        {
+          "name": "delete",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:126",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "delete: () => Promise<boolean>"
+        },
+        {
+          "name": "archive",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:135",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "archive: () => Promise<void>"
+        },
+        {
+          "name": "unarchive",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:142",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "unarchive: () => Promise<void>"
+        },
+        {
+          "name": "pin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:150",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "pin: () => Promise<boolean>"
+        },
+        {
+          "name": "unpin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:158",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "unpin: () => Promise<boolean>"
+        },
+        {
+          "name": "mute",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "unmuteDate",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:167",
+          "bodyLines": 9,
+          "status": "pending",
+          "signature": "mute: ( unmuteDate?: Date, ) => Promise<{ isMuted: boolean; muteExpiration: number }>"
+        },
+        {
+          "name": "unmute",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:181",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "unmute: () => Promise<{ isMuted: boolean; muteExpiration: number }>"
+        },
+        {
+          "name": "markUnread",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:191",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "markUnread: () => Promise<void>"
+        },
+        {
+          "name": "fetchMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "searchOptions",
+          "usesModules": [
+            "WAWebChatLoadMessages"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:202",
+          "bodyLines": 45,
+          "status": "pending",
+          "signature": "fetchMessages: ( searchOptions: MessageSearchOptions, ) => Promise<Message[]>"
+        },
+        {
+          "name": "sendStateTyping",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:251",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "sendStateTyping: () => Promise<void>"
+        },
+        {
+          "name": "sendStateRecording",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:261",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "sendStateRecording: () => Promise<void>"
+        },
+        {
+          "name": "clearState",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Chat.js:271",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "clearState: () => Promise<boolean>"
+        },
+        {
+          "name": "getContact",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:282",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getContact: () => Promise<Contact>"
+        },
+        {
+          "name": "getLabels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:290",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getLabels: () => Promise<Label[]>"
+        },
+        {
+          "name": "changeLabels",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "labelIds",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:299",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "changeLabels: (labelIds: Array<string | number>) => Promise<void>"
+        },
+        {
+          "name": "getPinnedMessages",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:307",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getPinnedMessages: () => Promise<[Message] | []>"
+        },
+        {
+          "name": "syncHistory",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:315",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "syncHistory: () => Promise<boolean>"
+        },
+        {
+          "name": "addOrEditCustomerNote",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "note",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:325",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "addOrEditCustomerNote: (note: string) => Promise<void>"
+        },
+        {
+          "name": "getCustomerNote",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Chat.js:343",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "getCustomerNote: () => Promise<{ chatId: string; content: string; createdAt: number; id: string; modifiedAt: number; type: string; }>"
+        }
+      ]
+    },
+    "ClientInfo": {
+      "source": "src/structures/ClientInfo.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/ClientInfo.js:15",
+          "bodyLines": 39,
+          "status": "pending"
+        },
+        {
+          "name": "getBatteryStatus",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebConnModel"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/ClientInfo.js:62",
+          "bodyLines": 6,
+          "status": "pending",
+          "signature": "getBatteryStatus: () => Promise<BatteryInfo>"
+        }
+      ]
+    },
+    "Contact": {
+      "source": "src/structures/Contact.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 10,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:23",
+          "bodyLines": 90,
+          "status": "pending"
+        },
+        {
+          "name": "getProfilePicUrl",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:118",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getProfilePicUrl: () => Promise<string>"
+        },
+        {
+          "name": "getFormattedNumber",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:126",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getFormattedNumber(): Promise<string>"
+        },
+        {
+          "name": "getCountryCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:134",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getCountryCode(): Promise<string>"
+        },
+        {
+          "name": "getChat",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:143",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "getChat: () => Promise<Chat>"
+        },
+        {
+          "name": "block",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebApiContact",
+            "WAWebBlockContactAction",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Contact.js:153",
+          "bodyLines": 26,
+          "status": "pending",
+          "signature": "block: () => Promise<boolean>"
+        },
+        {
+          "name": "unblock",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebApiContact",
+            "WAWebBlockContactAction",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Contact.js:184",
+          "bodyLines": 24,
+          "status": "pending",
+          "signature": "unblock: () => Promise<boolean>"
+        },
+        {
+          "name": "getAbout",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebContactStatusBridge",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Contact.js:213",
+          "bodyLines": 12,
+          "status": "pending",
+          "signature": "getAbout: () => Promise<string | null>"
+        },
+        {
+          "name": "getCommonGroups",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:230",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getCommonGroups: () => Promise<ChatId[]>"
+        },
+        {
+          "name": "getBroadcast",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Contact.js:238",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getBroadcast: () => Promise<Broadcast>"
+        }
+      ]
+    },
+    "GroupChat": {
+      "source": "src/structures/GroupChat.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 22,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:17",
+          "bodyLines": 5,
+          "status": "pending"
+        },
+        {
+          "name": "owner",
+          "kind": "get",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:27",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "owner: ContactId"
+        },
+        {
+          "name": "createdAt",
+          "kind": "get",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:35",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "createdAt: Date"
+        },
+        {
+          "name": "description",
+          "kind": "get",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:43",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "description: string"
+        },
+        {
+          "name": "participants",
+          "kind": "get",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:51",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "participants: Array<GroupParticipant>"
+        },
+        {
+          "name": "addParticipants",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "participantIds, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:77",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "addParticipants: ( participantIds: string | string[], options?: AddParticipantsOptions, ) => Promise<{ [key: string]: AddParticipantsResult } | string>"
+        },
+        {
+          "name": "removeParticipants",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "participantIds",
+          "usesModules": [
+            "WAWebModifyParticipantsGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:259",
+          "bodyLines": 32,
+          "status": "pending",
+          "signature": "removeParticipants: ( participantIds: string[], ) => Promise<{ status: number }>"
+        },
+        {
+          "name": "promoteParticipants",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "participantIds",
+          "usesModules": [
+            "WAWebModifyParticipantsGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:297",
+          "bodyLines": 32,
+          "status": "pending",
+          "signature": "promoteParticipants: ChangeParticipantsPermissions"
+        },
+        {
+          "name": "demoteParticipants",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "participantIds",
+          "usesModules": [
+            "WAWebModifyParticipantsGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:335",
+          "bodyLines": 32,
+          "status": "pending",
+          "signature": "demoteParticipants: ChangeParticipantsPermissions"
+        },
+        {
+          "name": "setSubject",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "subject",
+          "usesModules": [
+            "WAWebGroupModifyInfoJob",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:373",
+          "bodyLines": 24,
+          "status": "pending",
+          "signature": "setSubject: (subject: string) => Promise<boolean>"
+        },
+        {
+          "name": "setDescription",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "description",
+          "usesModules": [
+            "WAWebGroupModifyInfoJob",
+            "WAWebMsgKey",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:403",
+          "bodyLines": 34,
+          "status": "pending",
+          "signature": "setDescription: (description: string) => Promise<boolean>"
+        },
+        {
+          "name": "setAddMembersAdminsOnly",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "adminsOnly = true",
+          "usesModules": [
+            "WAWebSetPropertyGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:443",
+          "bodyLines": 30,
+          "status": "pending",
+          "signature": "setAddMembersAdminsOnly: (adminsOnly?: boolean) => Promise<boolean>"
+        },
+        {
+          "name": "setMessagesAdminsOnly",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "adminsOnly = true",
+          "usesModules": [
+            "WAWebSetPropertyGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:479",
+          "bodyLines": 29,
+          "status": "pending",
+          "signature": "setMessagesAdminsOnly: (adminsOnly?: boolean) => Promise<boolean>"
+        },
+        {
+          "name": "setInfoAdminsOnly",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "adminsOnly = true",
+          "usesModules": [
+            "WAWebSetPropertyGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:514",
+          "bodyLines": 25,
+          "status": "pending",
+          "signature": "setInfoAdminsOnly: (adminsOnly?: boolean) => Promise<boolean>"
+        },
+        {
+          "name": "deletePicture",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:544",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "deletePicture: () => Promise<boolean>"
+        },
+        {
+          "name": "setPicture",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "media",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:557",
+          "bodyLines": 11,
+          "status": "pending",
+          "signature": "setPicture: (media: MessageMedia) => Promise<boolean>"
+        },
+        {
+          "name": "getInviteCode",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebMexFetchGroupInviteCodeJob"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:573",
+          "bodyLines": 14,
+          "status": "pending",
+          "signature": "getInviteCode: () => Promise<string>"
+        },
+        {
+          "name": "revokeInvite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebGroupQueryJob",
+            "WAWebWidFactory"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:592",
+          "bodyLines": 10,
+          "status": "pending",
+          "signature": "revokeInvite: () => Promise<void>"
+        },
+        {
+          "name": "getGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:617",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "getGroupMembershipRequests: () => Promise< Array<GroupMembershipRequest> >"
+        },
+        {
+          "name": "approveGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:643",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "approveGroupMembershipRequests: ( options: MembershipRequestActionOptions, ) => Promise<Array<MembershipRequestActionResult>>"
+        },
+        {
+          "name": "rejectGroupMembershipRequests",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupChat.js:655",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "rejectGroupMembershipRequests: ( options: MembershipRequestActionOptions, ) => Promise<Array<MembershipRequestActionResult>>"
+        },
+        {
+          "name": "leave",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebExitGroupAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/GroupChat.js:666",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "leave: () => Promise<void>"
+        }
+      ]
+    },
+    "GroupNotification": {
+      "source": "src/structures/GroupNotification.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 5,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupNotification.js:15",
+          "bodyLines": 56,
+          "status": "pending"
+        },
+        {
+          "name": "getChat",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupNotification.js:76",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getChat: () => Promise<Chat>"
+        },
+        {
+          "name": "getContact",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupNotification.js:84",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getContact: () => Promise<Contact>"
+        },
+        {
+          "name": "getRecipients",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupNotification.js:92",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "getRecipients: () => Promise<Contact[]>"
+        },
+        {
+          "name": "reply",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "content, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/GroupNotification.js:107",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "reply: ( content: MessageContent, options?: MessageSendOptions, ) => Promise<Message>"
+        }
+      ]
+    },
+    "Label": {
+      "source": "src/structures/Label.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "labelData",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Label.js:20",
+          "bodyLines": 19,
+          "status": "pending"
+        },
+        {
+          "name": "getChats",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Label.js:44",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getChats: () => Promise<Chat[]>"
+        }
+      ]
+    },
+    "List": {
+      "source": "src/structures/List.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_format",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "sections",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/List.js:55",
+          "bodyLines": 29,
+          "status": "pending"
+        }
+      ]
+    },
+    "Message": {
+      "source": "src/structures/Message.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 28,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:24",
+          "bodyLines": 322,
+          "status": "pending"
+        },
+        {
+          "name": "_getChatId",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:347",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "reload",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:356",
+          "bodyLines": 18,
+          "status": "pending",
+          "signature": "reload: () => Promise<Message>"
+        },
+        {
+          "name": "rawData",
+          "kind": "get",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:379",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "rawData: object"
+        },
+        {
+          "name": "getChat",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:387",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getChat: () => Promise<Chat>"
+        },
+        {
+          "name": "getContact",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:395",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getContact: () => Promise<Contact>"
+        },
+        {
+          "name": "getMentions",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:403",
+          "bodyLines": 10,
+          "status": "pending",
+          "signature": "getMentions: () => Promise<Contact[]>"
+        },
+        {
+          "name": "getGroupMentions",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:418",
+          "bodyLines": 8,
+          "status": "pending",
+          "signature": "getGroupMentions: () => Promise<GroupChat[] | []>"
+        },
+        {
+          "name": "getQuotedMessage",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebQuotedMsgModelUtils"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:431",
+          "bodyLines": 19,
+          "status": "pending",
+          "signature": "getQuotedMessage: () => Promise<Message>"
+        },
+        {
+          "name": "reply",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "content, chatId, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:461",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "reply: ( content: MessageContent, chatId?: string, options?: MessageSendOptions, ) => Promise<Message>"
+        },
+        {
+          "name": "react",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "reaction",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:479",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "react: (reaction: string) => Promise<void>"
+        },
+        {
+          "name": "acceptGroupV4Invite",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:487",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "acceptGroupV4Invite: () => Promise<{ status: number }>"
+        },
+        {
+          "name": "forward",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chat",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:497",
+          "bodyLines": 11,
+          "status": "pending",
+          "signature": "forward: (chat: Chat | string) => Promise<void>"
+        },
+        {
+          "name": "downloadMedia",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:513",
+          "bodyLines": 26,
+          "status": "pending",
+          "signature": "downloadMedia: () => Promise<MessageMedia | undefined>"
+        },
+        {
+          "name": "downloadMediaStream",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "{ chunkSize = 10 * 1024 * 1024 } = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:546",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "downloadMediaStream: ( options?: MediaStreamOptions, ) => Promise<MessageMediaStream | undefined>"
+        },
+        {
+          "name": "delete",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "everyone, clearMedia = true",
+          "usesModules": [
+            "WAWebCmd",
+            "WAWebCollections",
+            "WAWebMsgActionCapability"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:606",
+          "bodyLines": 62,
+          "status": "pending",
+          "signature": "delete: (everyone?: boolean, clearMedia?: boolean) => Promise<void>"
+        },
+        {
+          "name": "star",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCmd",
+            "WAWebCollections",
+            "WAWebMsgActionCapability"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:672",
+          "bodyLines": 19,
+          "status": "pending",
+          "signature": "star: () => Promise<void>"
+        },
+        {
+          "name": "unstar",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCmd",
+            "WAWebCollections",
+            "WAWebMsgActionCapability"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:695",
+          "bodyLines": 19,
+          "status": "pending",
+          "signature": "unstar: () => Promise<void>"
+        },
+        {
+          "name": "pin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "duration",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:720",
+          "bodyLines": 13,
+          "status": "pending",
+          "signature": "pin: (duration: number) => Promise<boolean>"
+        },
+        {
+          "name": "unpin",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:738",
+          "bodyLines": 5,
+          "status": "pending",
+          "signature": "unpin: () => Promise<boolean>"
+        },
+        {
+          "name": "getInfo",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebApiMessageInfoStore",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:760",
+          "bodyLines": 29,
+          "status": "pending",
+          "signature": "getInfo: () => Promise<MessageInfo | null>"
+        },
+        {
+          "name": "getOrder",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:794",
+          "bodyLines": 15,
+          "status": "pending",
+          "signature": "getOrder: () => Promise<Order>"
+        },
+        {
+          "name": "getPayment",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:814",
+          "bodyLines": 17,
+          "status": "pending",
+          "signature": "getPayment: () => Promise<Payment>"
+        },
+        {
+          "name": "getReactions",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:845",
+          "bodyLines": 25,
+          "status": "pending",
+          "signature": "getReactions: () => Promise<ReactionList[]>"
+        },
+        {
+          "name": "edit",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "content, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:877",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "edit: ( content: MessageContent, options?: MessageEditOptions, ) => Promise<Message | null>"
+        },
+        {
+          "name": "editScheduledEvent",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "editedEventObject",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebSendEventEditMsgAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:953",
+          "bodyLines": 42,
+          "status": "pending",
+          "signature": "editScheduledEvent: ( editedEventObject: Event, ) => Promise<Message | null>"
+        },
+        {
+          "name": "getPollVotes",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Message.js:1000",
+          "bodyLines": 3,
+          "status": "pending",
+          "signature": "getPollVotes: () => Promise<PollVote[]>"
+        },
+        {
+          "name": "vote",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "selectedOptions",
+          "usesModules": [
+            "WAWebCollections",
+            "WAWebPollsSendVoteMsgAction"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/structures/Message.js:1009",
+          "bodyLines": 32,
+          "status": "pending",
+          "signature": "vote: (selectedOptions: Array<string>) => Promise<void>"
+        }
+      ]
+    },
+    "MessageMedia": {
+      "source": "src/structures/MessageMedia.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "fromFilePath",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "filePath",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/MessageMedia.js:47",
+          "bodyLines": 7,
+          "status": "pending",
+          "signature": "fromFilePath: (filePath: string) => MessageMedia"
+        },
+        {
+          "name": "fromUrl",
+          "kind": "method",
+          "async": true,
+          "static": true,
+          "params": "url, options = {}",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/MessageMedia.js:66",
+          "bodyLines": 1,
+          "status": "pending",
+          "signature": "fromUrl: ( url: string, options?: MediaFromURLOptions, ) => Promise<MessageMedia>"
+        }
+      ]
+    },
+    "Order": {
+      "source": "src/structures/Order.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Order.js:16",
+          "bodyLines": 33,
+          "status": "pending"
+        }
+      ]
+    },
+    "Payment": {
+      "source": "src/structures/Payment.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Payment.js:9",
+          "bodyLines": 70,
+          "status": "pending"
+        }
+      ]
+    },
+    "PollVote": {
+      "source": "src/structures/PollVote.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/PollVote.js:23",
+          "bodyLines": 52,
+          "status": "pending"
+        }
+      ]
+    },
+    "Product": {
+      "source": "src/structures/Product.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Product.js:16",
+          "bodyLines": 35,
+          "status": "pending"
+        },
+        {
+          "name": "getData",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/structures/Product.js:52",
+          "bodyLines": 13,
+          "status": "pending",
+          "signature": "getData: () => Promise<ProductMetadata>"
+        }
+      ]
+    },
+    "ProductMetadata": {
+      "source": "src/structures/ProductMetadata.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/ProductMetadata.js:9",
+          "bodyLines": 12,
+          "status": "pending"
+        }
+      ]
+    },
+    "Reaction": {
+      "source": "src/structures/Reaction.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_patch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "data",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/Reaction.js:15",
+          "bodyLines": 49,
+          "status": "pending"
+        }
+      ]
+    },
+    "ScheduledEvent": {
+      "source": "src/structures/ScheduledEvent.js",
+      "layer": "domain",
+      "typed": true,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "_validateInputs",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "propName, propValue",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/structures/ScheduledEvent.js:55",
+          "bodyLines": 25,
+          "status": "pending"
+        }
+      ]
+    },
+    "InterfaceController": {
+      "source": "src/util/InterfaceController.js",
+      "layer": "support",
+      "typed": false,
+      "methodCount": 10,
+      "methods": [
+        {
+          "name": "openChatWindow",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:14",
+          "bodyLines": 10,
+          "status": "pending"
+        },
+        {
+          "name": "openChatDrawer",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:29",
+          "bodyLines": 8,
+          "status": "pending"
+        },
+        {
+          "name": "openChatSearch",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "chatId",
+          "usesModules": [
+            "WAWebCmd"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:42",
+          "bodyLines": 8,
+          "status": "pending"
+        },
+        {
+          "name": "openChatWindowAt",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "msgId",
+          "usesModules": [
+            "WAWebChatMessageSearch",
+            "WAWebCmd",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:55",
+          "bodyLines": 22,
+          "status": "pending"
+        },
+        {
+          "name": "openMessageDrawer",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "msgId",
+          "usesModules": [
+            "WAWebCmd",
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:82",
+          "bodyLines": 12,
+          "status": "pending"
+        },
+        {
+          "name": "closeRightDrawer",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebDrawerManager"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:98",
+          "bodyLines": 7,
+          "status": "pending"
+        },
+        {
+          "name": "getFeatures",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:109",
+          "bodyLines": 9,
+          "status": "pending"
+        },
+        {
+          "name": "checkFeatureStatus",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "feature",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:123",
+          "bodyLines": 11,
+          "status": "pending"
+        },
+        {
+          "name": "enableFeatures",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "features",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:139",
+          "bodyLines": 13,
+          "status": "pending"
+        },
+        {
+          "name": "disableFeatures",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "features",
+          "usesModules": [
+            "WAWebCollections"
+          ],
+          "evaluateCalls": 1,
+          "source": "src/util/InterfaceController.js:157",
+          "bodyLines": 13,
+          "status": "pending"
+        }
+      ]
+    },
+    "Util": {
+      "source": "src/util/Util.js",
+      "layer": "support",
+      "typed": false,
+      "methodCount": 6,
+      "methods": [
+        {
+          "name": "generateHash",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "length",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/util/Util.js:20",
+          "bodyLines": 12,
+          "status": "pending"
+        },
+        {
+          "name": "mergeDefault",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "def, given",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/util/Util.js:40",
+          "bodyLines": 12,
+          "status": "pending"
+        },
+        {
+          "name": "formatImageToWebpSticker",
+          "kind": "method",
+          "async": true,
+          "static": true,
+          "params": "media, pupPage",
+          "usesModules": [],
+          "evaluateCalls": 1,
+          "source": "src/util/Util.js:59",
+          "bodyLines": 12,
+          "status": "pending"
+        },
+        {
+          "name": "formatVideoToWebpSticker",
+          "kind": "method",
+          "async": true,
+          "static": true,
+          "params": "media",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/util/Util.js:78",
+          "bodyLines": 57,
+          "status": "pending"
+        },
+        {
+          "name": "formatToWebpSticker",
+          "kind": "method",
+          "async": true,
+          "static": true,
+          "params": "media, metadata, pupPage",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/util/Util.js:151",
+          "bodyLines": 37,
+          "status": "pending"
+        },
+        {
+          "name": "setFfmpegPath",
+          "kind": "method",
+          "async": false,
+          "static": true,
+          "params": "path",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/util/Util.js:193",
+          "bodyLines": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "LocalWebCache": {
+      "source": "src/webCache/LocalWebCache.js",
+      "layer": "page",
+      "typed": false,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "resolve",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "version",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/LocalWebCache.js:19",
+          "bodyLines": 13,
+          "status": "pending"
+        },
+        {
+          "name": "persist",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "indexHtml, version",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/LocalWebCache.js:33",
+          "bodyLines": 6,
+          "status": "pending"
+        }
+      ]
+    },
+    "RemoteWebCache": {
+      "source": "src/webCache/RemoteWebCache.js",
+      "layer": "page",
+      "typed": false,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "resolve",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "version",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/RemoteWebCache.js:21",
+          "bodyLines": 18,
+          "status": "pending"
+        },
+        {
+          "name": "persist",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/RemoteWebCache.js:40",
+          "bodyLines": 3,
+          "status": "pending"
+        }
+      ]
+    },
+    "WebCache": {
+      "source": "src/webCache/WebCache.js",
+      "layer": "page",
+      "typed": false,
+      "methodCount": 2,
+      "methods": [
+        {
+          "name": "resolve",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/WebCache.js:4",
+          "bodyLines": 3,
+          "status": "pending"
+        },
+        {
+          "name": "persist",
+          "kind": "method",
+          "async": true,
+          "static": false,
+          "params": "",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/WebCache.js:8",
+          "bodyLines": 1,
+          "status": "pending"
+        }
+      ]
+    },
+    "WebCacheFactory": {
+      "source": "src/webCache/WebCacheFactory.js",
+      "layer": "page",
+      "typed": false,
+      "methodCount": 1,
+      "methods": [
+        {
+          "name": "switch",
+          "kind": "method",
+          "async": false,
+          "static": false,
+          "params": "type",
+          "usesModules": [],
+          "evaluateCalls": 0,
+          "source": "src/webCache/WebCacheFactory.js:5",
+          "bodyLines": 10,
+          "status": "pending"
+        }
+      ]
+    }
+  }
+}

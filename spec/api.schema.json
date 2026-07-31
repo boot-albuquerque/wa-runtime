@@ -1,0 +1,125 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://github.com/boot-albuquerque/wa-runtime/spec/api.schema.json",
+    "title": "wa-runtime — inventário de migração",
+    "description": "Inventário gerado do baseline whatsapp-web.js. Define o alvo de paridade e rastreia o progresso do port. Gerado por tools/gen-spec.js — não editar api.json à mão, exceto o campo status.",
+    "type": "object",
+    "required": ["baseline", "summary", "layers", "waModules", "events", "surfaces"],
+    "properties": {
+        "$schema": { "type": "string" },
+        "generatedBy": { "type": "string" },
+
+        "baseline": {
+            "type": "object",
+            "description": "Origem do inventário. Ao atualizar o vendor, regenerar e comparar o diff: é assim que se descobre o que o upstream mudou.",
+            "required": ["project", "version", "commit", "license"],
+            "properties": {
+                "project": { "type": "string" },
+                "version": { "type": "string" },
+                "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                "describe": { "type": ["string", "null"] },
+                "license": { "type": "string" },
+                "vendoredAt": { "type": "string" }
+            }
+        },
+
+        "summary": {
+            "type": "object",
+            "required": ["surfaces", "methods", "events", "waModules", "ported", "pending"],
+            "properties": {
+                "surfaces": { "type": "integer", "minimum": 0 },
+                "methods": { "type": "integer", "minimum": 0 },
+                "events": { "type": "integer", "minimum": 0 },
+                "waModules": { "type": "integer", "minimum": 0 },
+                "ported": { "type": "integer", "minimum": 0 },
+                "pending": { "type": "integer", "minimum": 0 }
+            }
+        },
+
+        "layers": {
+            "type": "object",
+            "description": "Camadas da arquitetura, da mais volátil para a mais estável.",
+            "additionalProperties": {
+                "type": "object",
+                "required": ["status", "description"],
+                "properties": {
+                    "status": { "enum": ["done", "partial", "pending"] },
+                    "description": { "type": "string" }
+                }
+            }
+        },
+
+        "waModules": {
+            "type": "array",
+            "description": "Os módulos internos do WhatsApp Web consumidos. Espelham src/bindings/modules.ts.",
+            "items": {
+                "type": "object",
+                "required": ["id", "expect", "usedBy"],
+                "properties": {
+                    "id": { "type": "string", "pattern": "^WA" },
+                    "expect": { "type": "array", "items": { "type": "string" } },
+                    "usedBy": { "type": "array", "items": { "type": "string" } }
+                }
+            }
+        },
+
+        "events": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["key", "name", "status"],
+                "properties": {
+                    "key": { "type": "string" },
+                    "name": { "type": "string" },
+                    "status": { "$ref": "#/definitions/status" }
+                }
+            }
+        },
+
+        "surfaces": {
+            "type": "object",
+            "description": "Uma entrada por arquivo-fonte com métodos no baseline.",
+            "additionalProperties": {
+                "type": "object",
+                "required": ["source", "layer", "methodCount", "methods"],
+                "properties": {
+                    "source": { "type": "string" },
+                    "layer": { "enum": ["bindings", "page", "domain", "client", "auth", "runtime", "support"] },
+                    "typed": { "type": "boolean", "description": "A superfície tem declaração no index.d.ts do baseline." },
+                    "methodCount": { "type": "integer", "minimum": 0 },
+                    "methods": { "type": "array", "items": { "$ref": "#/definitions/method" } }
+                }
+            }
+        }
+    },
+
+    "definitions": {
+        "status": {
+            "description": "pending: não começou. porting: em andamento. ported: implementado e testado. dropped: fora de escopo, com motivo em `note`.",
+            "enum": ["pending", "porting", "ported", "dropped"]
+        },
+        "method": {
+            "type": "object",
+            "required": ["name", "kind", "usesModules", "source", "status"],
+            "properties": {
+                "name": { "type": "string" },
+                "kind": { "enum": ["method", "get", "set"] },
+                "async": { "type": "boolean" },
+                "static": { "type": "boolean" },
+                "params": { "type": "string", "description": "Lista de parâmetros do baseline JS." },
+                "signature": { "type": "string", "description": "Assinatura tipada do index.d.ts, quando existe. É o contrato a honrar." },
+                "usesModules": {
+                    "type": "array",
+                    "items": { "type": "string", "pattern": "^WA" },
+                    "description": "Módulos internos do WhatsApp Web que o método toca. Quanto maior a lista, maior o risco de quebra e mais valor em portar cedo."
+                },
+                "evaluateCalls": { "type": "integer", "minimum": 0 },
+                "bodyLines": { "type": "integer", "minimum": 0 },
+                "source": { "type": "string", "description": "arquivo:linha no baseline vendorizado." },
+                "status": { "$ref": "#/definitions/status" },
+                "portedTo": { "type": "string", "description": "Caminho da implementação em src/, quando status = ported." },
+                "note": { "type": "string" }
+            }
+        }
+    }
+}

@@ -108,6 +108,46 @@ Perfis: `none` (linha de base, para medir), `balanced` (padrão), `aggressive`.
 
 Deliberadamente fora: `--single-process` (instável), `--process-per-site` (inócuo), `--memory-pressure-off` (inverso do desejado), `--jitless` (~1,7%), `--no-sandbox` (opt-in explícito).
 
+## Baseline e spec
+
+O whatsapp-web.js v1.34.7 (commit `942d236`) está vendorizado em [`vendor/whatsapp-web.js/`](vendor/whatsapp-web.js) como **baseline de referência**, verbatim e sem modificação. Ele não é dependência de execução — é a fonte da verdade sobre o que precisa existir para haver paridade.
+
+Dele saem dois artefatos gerados:
+
+| Artefato | O que é |
+|---|---|
+| [`spec/ARCHITECTURE.md`](spec/ARCHITECTURE.md) | Documento normativo: camadas, regras R1–R5, processo de port, definição de pronto |
+| [`spec/api.json`](spec/api.json) | Inventário de migração: 266 métodos, 34 superfícies, 31 eventos, 129 módulos WA — com assinatura, acoplamento e status por método |
+| [`spec/api.schema.json`](spec/api.schema.json) | JSON Schema do inventário |
+
+Cada método traz o que decide a prioridade do port:
+
+```json
+{
+  "name": "getCustomerNote",
+  "signature": "getCustomerNote(chatId: string): Promise<string | null>",
+  "usesModules": ["WAWebBizGatingUtils", "WAWebCollections", "WAWebNoteAction", "..."],
+  "evaluateCalls": 1,
+  "source": "src/Client.js:3412",
+  "status": "pending"
+}
+```
+
+`usesModules` é o critério de ordenação: quanto mais módulos internos um método toca, mais ele quebra e mais ganha com a fronteira isolada.
+
+**Quando o upstream lançar:**
+
+```bash
+npm run gen:bindings && npm run gen:spec
+git diff spec/api.json   # <- exatamente o que o upstream mudou
+```
+
+### Regras testadas, não só documentadas
+
+A regra R1 — *nenhum arquivo fora de `bindings/` escreve `window.require(`* — tem teste com catraca: falha se surgir violação nova **e** falha se a dívida registrada for quitada sem atualizar a lista. Regra que não é testada é comentário.
+
+Dívida atual: 1 arquivo (`runtime/optimizations/memoryReclaim.js`), a zerar no port de `runtime/`.
+
 ## Desenvolvimento
 
 ```bash
@@ -133,6 +173,15 @@ npm run gen:bindings  # regenera modules.ts do fonte do wwebjs
 
 ## Licença
 
-MIT. O whatsapp-web.js é Apache-2.0 e serve como referência e peer dependency; este projeto não redistribui código dele.
+⚠️ **Situação em aberto, leia antes de usar.**
+
+A raiz declara MIT. Mas o repositório agora **contém e deriva** do whatsapp-web.js, que é **Apache-2.0**:
+
+- A cópia em `vendor/whatsapp-web.js/` preserva a licença original em `vendor/whatsapp-web.js/LICENSE`, conforme a Apache-2.0 exige.
+- **Código portado a partir do baseline é obra derivada e permanece Apache-2.0**, com exigência de atribuição — independentemente do que a raiz declara. Ao final da reescrita, a maior parte de `src/` terá essa origem.
+
+Manter MIT na raiz nesse cenário é ambíguo para quem consome o pacote. A recomendação registrada em [`NOTICE`](NOTICE) é **relicenciar o projeto inteiro como Apache-2.0**: é permissiva, compatível com uso comercial, adiciona concessão explícita de patentes e resolve a ambiguidade. Decisão do titular, ainda não tomada.
+
+Arquivos de autoria própria, sem derivação do baseline — `src/runtime/` e a infraestrutura de `src/bindings/` — não são afetados.
 
 Não é afiliado, associado, autorizado ou endossado pela WhatsApp ou pela Meta.

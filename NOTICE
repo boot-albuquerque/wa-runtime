@@ -1,0 +1,34 @@
+wa-runtime
+Copyright (c) 2026 decolapps
+
+Este produto inclui software desenvolvido pelo projeto whatsapp-web.js:
+
+    https://github.com/wwebjs/whatsapp-web.js
+    Copyright (c) Pedro S. Lopez e contribuidores do whatsapp-web.js
+    Licenciado sob a Apache License, Version 2.0
+
+Uma cópia verbatim do whatsapp-web.js v1.34.7 (commit 942d236) está em
+vendor/whatsapp-web.js/, com a licença original preservada em
+vendor/whatsapp-web.js/LICENSE. Ela existe como baseline de referência para a
+reescrita em andamento e não é modificada.
+
+---------------------------------------------------------------------------
+ATENÇÃO SOBRE OBRA DERIVADA
+---------------------------------------------------------------------------
+
+O código sob src/ que for portado a partir do baseline é obra derivada e
+permanece sujeito à Apache License 2.0, incluindo a exigência de atribuição —
+independentemente da licença declarada na raiz deste repositório.
+
+Na prática, ao final da reescrita a maior parte de src/ terá origem no
+baseline Apache-2.0. Manter a raiz sob MIT nesse cenário é, no mínimo,
+ambíguo para quem consome o pacote.
+
+Recomendação: relicenciar o projeto inteiro como Apache-2.0. É permissiva,
+compatível com uso comercial, adiciona concessão explícita de patentes e
+elimina a ambiguidade. Essa decisão é do titular do projeto e ainda não foi
+tomada.
+
+Arquivos originais deste projeto, sem derivação do baseline (notadamente
+src/runtime/ e a camada src/bindings/ de infraestrutura), são de autoria
+própria.

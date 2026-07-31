@@ -12,10 +12,11 @@
     "scripts": {
         "build": "tsc",
         "typecheck": "tsc --noEmit",
-        "test": "npm run build && node tests/smoke.js && node tests/bindings.test.js",
+        "test": "npm run build && node tests/smoke.js && node tests/bindings.test.js && node tests/spec.test.js",
         "test:fast": "node tests/smoke.js && node tests/bindings.test.js",
         "lint": "eslint .",
         "gen:bindings": "node tools/extract-bindings.js && node tools/gen-modules.js",
+        "gen:spec": "node tools/gen-spec.js",
         "example:single": "node examples/single.js",
         "example:multi": "node examples/multi-tenant.js"
     },
